@@ -16,3 +16,4 @@ LuMongo is a real-time distributed search and storage system. LuMongo is designe
 * Searching multiple indexes with a single query
 * Storing associated documents with the documents
 
+To learn more read the [[overview|Overview]] and [[cluster|Cluster]] tutorial.
