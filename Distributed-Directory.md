@@ -8,13 +8,13 @@ See download page for maven information
 
 # Usage
 ## Using with an IndexReader
-```
+```Java
 MongoClient mongo = new MongoClient(hostName);
 Directory d = new DistributedDirectory(new MongoDirectory(mongo, databaseName, "someIndex"));
 IndexReader indexReader = DirectoryReader.open(d);
 ```
 ##Using with an IndexWriter
-```
+```Java
 MongoClient mongo = new MongoClient(hostName);
 Directory directory = new DistributedDirectory(new MongoDirectory(mongo, databaseName, STORAGE_TEST_INDEX));
 
@@ -29,13 +29,13 @@ IndexReader ir = DirectoryReader.open(w, applyDeletes);
 ```
 
 ##Set global MongoDirectory Block Cache (number per JVM)
-```
+```Java
 MongoDirectory.setMaxIndexBlocks(numberOfBlocks);
 ```
 The cache size in memory is approximately the block size (128k default) * the number of blocks
 
 #Convert to normal file system directory
-```
+```Java
 MongoClient mongo = new MongoClient(hostName);
 DistributedDirectory d = new DistributedDirectory(new MongoDirectory(mongo, databaseName, STORAGE_TEST_INDEX));
 
