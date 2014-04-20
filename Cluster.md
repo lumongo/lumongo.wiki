@@ -7,7 +7,7 @@ LuMongo cluster can be downloaded via the Direct Download link on the [Download 
 # Create a cluster
 LuMongo cluster information is stored in a MongoDB database. Each mongo database can contains information about a single LuMongo cluster. To create a cluster first edit mongo.properties	in the LuMongo directory on each cluster node. A sample mongo.properties file is shown below:
 
-```
+```INI
 #Mongo config
    
 #mongo database name
@@ -22,7 +22,7 @@ mongoPort=27017
 
 To create a cluster a cluster.properties file is also needed. Edit the cluster.properties file on the node you wish to create the cluster from. A sample cluster.properties is show below:
 
-```
+```INI
 #Cluster Configuration
 
 #set to true to enable sharding for mongo database and collection
@@ -61,13 +61,15 @@ internalShutdownTimeout=10
 ```
 
 To create a cluster run the following command in the LuMongo directory:
+```Shell
 bash clusteradmin.sh --command createCluster --mongoConfig mongo.properties --clusterConfig cluster.properties
+```
 
 # Managing Nodes
 
 Once the cluster is create nodes need to be registered. Before creating a node edit the node.properties file. A sample node.properties is shown below:
 
-```
+```INI
 #Node config
 
 #hazelcast port number
@@ -84,29 +86,29 @@ restPort=32192
 ```
 
 To register a node:
-```
+```Shell
 bash clusteradmin.sh --command registerNode --mongoConfig mongo.properties --nodeConfig node.properties
 ```
 
 To register a node from a different server or to explicitly specific the address:
-```
+```Shell
 bash clusteradmin.sh --command registerNode --mongoConfig mongo.properties --nodeConfig node.properties
       --address 10.0.0.10
 ```
 Multiple nodes can be registered on a single server for testing. These nodes are distinguished solely by hazelcast ports for management. However, all ports must be different to avoid port conflicts
 
 To list current nodes:
-```
+```Shell
 bash clusteradmin.sh --command listNodes --mongoConfig mongo.properties
 ```
 
 To remove local node:
-```
+```Shell
 bash clusteradmin.sh --command removeNode --mongoConfig mongo.properties
 ```
 
 To remove a node from a different server with a different hazelcast port:
-```
+```Shell
 bash clusteradmin.sh --command removeNode --mongoConfig mongo.properties --address 10.0.0.10 --hazelcastPort 5702
 ```
 
@@ -115,11 +117,11 @@ Do not remove a LuMongo node that is currently started
 #Starting Nodes
 
 To start a node run:
-```
+```Shell
 bash startnode.sh --mongoConfig mongo.properties
 ```
 
 To start a node and explicity specific local server address and hazelcast port:
-```
+```Shell
 bash startnode.sh --mongoConfig mongo.properties --address 10.0.0.10 --hazelcastPort 5702
 ```
