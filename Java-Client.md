@@ -229,7 +229,7 @@ lumongoWorkPool.storeLargeAssociated(storeLargeAssociated);
 
 ## Fetching Documents
 
-### Use the following code to fetch a document by id
+### Fetch Document
 ```Java
 FetchDocument fetchDocument = new FetchDocument("myid1111", "myIndexName");
 
