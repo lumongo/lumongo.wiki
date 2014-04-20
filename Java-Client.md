@@ -229,44 +229,62 @@ lumongoWorkPool.storeLargeAssociated(storeLargeAssociated);
 
 ### Fetching Documents
 
-Use the following code to fetch a Text/XML document:
+Use the following code to fetch a document by id
 ```Java
-FetchDocument fetchDocument1 = new FetchDocument("myid1111", "myIndexName");
+FetchDocument fetchDocument = new FetchDocument("myid1111", "myIndexName");
 
-FetchResult fetchResult1 = lumongoWorkPool.fetch(fetchDocument1);
+FetchResult fetchResult = lumongoWorkPool.fetch(fetchDocument);
 
-if (fetchResult1.hasResultDocument()) {
-    String text = fetchResult1.getDocumentAsUtf8();
+if (fetchResult.hasResultDocument()) {
+
+    //can use these checks if document type is unknown
+    if (fetchResult.isDocumentText()) {
+        String text = fetchResult.getDocumentAsUtf8();
+    }
+    
+    if (fetchResult.isDocumentBson()) {
+         DBObject object = fetchResult.getDocumentAsBson();
+    }    
+   
+    if (fetchResult.isDocumentBinary()) {
+        byte[] bytes = fetchResult.getDocumentAsBytes();
+    }
+
     //If metadata is stored with the document
     //Map<String, String> meta = fetchResult.getMeta();	
 }
 ```
 
-Use the following code to fetch a Mongo/BSON document:
+
+Fetch All Associated
 ```Java
-FetchDocument fetchDocument = new FetchDocument("myid2222", MY_INDEX_NAME);
-		
-FetchResult fetchResult = lumongoWorkPool.fetch(fetchDocument);
 
-if (fetchResult.hasResultDocument()) {
-    DBObject object = fetchResult.getDocumentAsBson();
-	
-    //If metadata is stored with the document
-    //Map<String, String> meta = fetchResult.getMeta();	
-}
+FetchAllAssociated fetchAssociated = new FetchAllAssociated("myid123", "myIndexName");
 
-Use the following code to fetch a binary document:
-```Java
-FetchDocument fetchDocument = new FetchDocument("myid333");
+FetchResult fetchResult = lumongoWorkPool.fetch(fetchAssociated);
 
-FetchResult fetchResult = lumongoWorkPool.fetch(fetchDocument);
-
-if (fetchResult.hasResultDocument()) {
-   byte[] bytes = fetchResult.getDocumentAsBytes();
-
-   //If metadata is stored with the document
-   //Map meta = fetchResult.getMeta();
+for (AssociatedResult ad : fetchResult.getAssociatedDocuments()) {
+    //use correct function for document type
+    String text = ad.getDocumentAsUtf8();
 }
 ```
 
+Fetch Associated
+```Java
+FetchAssociated fetchAssociated = new FetchAssociated("myid123", "myIndexName",  "myfile2");
+
+FetchResult fetchResult = lumongoWorkPool.fetch(fetchAssociated);
+
+if (fetchResult.getAssociatedDocumentCount() != 0) {
+	AssociatedResult ad = fetchResult.getAssociatedDocument(0);
+        //use correct function for document type
+	String text = ad.getDocumentAsUtf8();
+}
+```
+
+Fetch Large Associated (Streaming)
+```Java
+FetchLargeAssociated fetchLargeAssociated = new FetchLargeAssociated("myid333", "myIndexName", "myfilename", new File("/tmp/myFetchedFile"));
+lumongoWorkPool.fetchLargeAssociated(fetchLargeAssociated);
+```
 
