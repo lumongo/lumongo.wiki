@@ -90,27 +90,90 @@ defaultAnalyzer - The default analyzer for all fields not specified by a field c
 fieldConfig - Overrides the default analyzer for a field
 segmentFlushInterval - Indexes or deletes to segment before a flush is forced (default 1600)
 segmentCommitInterval - Indexes or deletes to segment before a commit is forced (default 3200)
-idleTimeWithoutCommit - Time without indexing before commit is force in seconds (0 disables) (default 30)
+idleTimeWithoutCommit - Time without indexing before commit is        force in seconds (0 disables) (default 30)
 applyUncommitedDeletes - Apply all deletes before search (default true)
 blockCompression - Compresses indexing blocks stored to mongo (not recommended) (default false)
 
-//The following are used in optimizing federation of segments.  The amount requested from each segment on a query is (((amountRequestedByQuery / numberOfSegments) + minSegmentRequest) * requestFactor).
+//The following are used in optimizing federation of segments.  The amount requested from each segment on a //query is (((amountRequestedByQuery / numberOfSegments) + minSegmentRequest) * requestFactor).
 requestFactor - Use in calculation of request size for a segment (default 2.0)
 minSegmentRequest - Added to the calculated request for a segment (default 2)
-segmentTolerance - Difference in scores between segments tolerated before requesting more results (default 0.05)
+segmentTolerance - Difference in scores between segments tolerated before requesting full results (query request amount) from the segment (default 0.05)
 ```
 
-These analyzers are availabe:
+These analyzers are available:
 
 ```
 KEYWORD - Field is searched as one token
 LC_KEYWORD - Field is searched as one token in lowercase (case insenstive, use for wildcard searches)
 WHITESPACE - Field is broken on spaces
-LC_WHITESPACE -Field is broken on spaces and lowercased (case insenstive, use for wildcard searches)
-STANDARD -Standard lucene analyzer (good for general full text)
-NUMERIC_INT -Use to store Integers (numeric field)
+LC_WHITESPACE - Field is broken on spaces and lowercased (case insenstive, use for wildcard searches)
+STANDARD - Standard lucene analyzer (good for general full text)
+NUMERIC_INT - Use to store Integers (numeric field)
 NUMERIC_LONG - Use to store Longs (numeric field)
 NUMERIC_FLOAT - Use to store Floats (numeric field)
 NUMERIC_DOUBLE - Use to store Doubles (numeric field)
 ```
+
+## Delete index
+```
+lumongoWorkPool.deleteIndex(indexName);
+```
+
+## Storing / Indexing Documents
+
+### Text Document
+```Java
+IndexedDocBuilder docBuilder = new IndexedDocBuilder();
+docBuilder.addField("issn", "1234-1234");
+docBuilder.addField("title", "A really special title");
+docBuilder.addFacet("issn", "1234-1234");
+LMDoc indexedDoc = docBuilder.getIndexedDoc();
+
+String xml = "...";
+
+Store s = new Store("myDocumentId", "myTextIndex");
+s.setIndexedDocument(indexedDoc);
+
+ResultDocBuilder resultDocumentBuilder = new ResultDocBuilder();
+resultDocumentBuilder.setDocument(xml);
+
+//With compression false (default) the text is viewable from Mongo DB directly
+//resultDocumentBuilder.setCompressed(true); 
+
+//Optional metadata can be stored with any type of document
+//resultDocumentBuilder1.addMetaData("test1", "val1");
+//resultDocumentBuilder1.addMetaData("test2", "val2");
+
+s.setResultDocument(resultDocumentBuilder); 
+
+lumongoWorkPool.store(s);
+```
+
+### MongoDB/BSON Document
+```Java
+IndexedDocBuilder docBuilder = new IndexedDocBuilder();
+docBuilder.addField("title", "Magic Java Beans");
+docBuilder.addField("issn", "4321-4321");
+docBuilder.addFacet("issn", "4321-4321");
+LMDoc indexedDoc = docBuilder.getIndexedDoc();
+
+DBObject dbObject = new BasicDBObject();
+dbObject.put("someKey", "someValue");
+dbObject.put("other key", "other value");
+
+Store s = new Store("myId222", MY_INDEX_NAME);
+s.setIndexedDocument(indexedDoc);
+		
+ResultDocBuilder resultDocumentBuilder = new ResultDocBuilder();
+resultDocumentBuilder.setDocument(dbObject);
+//With compression false the BSON is stored directly into Mongo and is useable
+//externally.  This could be useful for things like Map-Reduce and the Aggregation Framework or just
+//running queries
+//resultDocumentBuilder.setCompressed(true);
+s.setResultDocument(resultDocumentBuilder);
+		
+lumongoWorkPool.store(s);
+```
+
+
 
