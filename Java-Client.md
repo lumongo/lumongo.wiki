@@ -41,7 +41,7 @@ lumongoWorkPool.createIndex(createIndex);
 ```
 The number of segments, unique id field, and faceting cannot be changed for the index once the index is created. Set number of segments to greater or equal to the maximum number of servers possible in the cluster.
 
-**LuMongo supports indexes created from update object annotations. For more info see section on Object Persistence.**
+**LuMongo supports indexes created from object annotations. For more info see section on Object Persistence.**
 
 ## Updating an index
 ```Java
@@ -121,6 +121,8 @@ lumongoWorkPool.deleteIndex(indexName);
 
 ## Storing / Indexing Documents
 
+**LuMongo supports indexing and storing from object annotations. For more info see section on Object Persistence.**
+
 ### Text Document
 ```Java
 IndexedDocBuilder docBuilder = new IndexedDocBuilder();
@@ -141,8 +143,8 @@ resultDocumentBuilder.setDocument(xml);
 //resultDocumentBuilder.setCompressed(true); 
 
 //Optional metadata can be stored with any type of document
-//resultDocumentBuilder1.addMetaData("test1", "val1");
-//resultDocumentBuilder1.addMetaData("test2", "val2");
+//resultDocumentBuilder.addMetaData("test1", "val1");
+//resultDocumentBuilder.addMetaData("test2", "val2");
 
 s.setResultDocument(resultDocumentBuilder); 
 
@@ -175,5 +177,21 @@ s.setResultDocument(resultDocumentBuilder);
 lumongoWorkPool.store(s);
 ```
 
+# Binary Document
+```Java
+IndexedDocBuilder docBuilder = new IndexedDocBuilder();
+docBuilder.addField("title", "Another great and special book");
+docBuilder.addField("issn", "1111-1111");
+docBuilder.addFacet("issn", "1111-1111");
+LMDoc indexedDoc = docBuilder.getIndexedDoc();
+
+byte[] bytes = ...;
+Store s = new Store("myid333", "myIndexName");
+s.setIndexedDocument(indexedDoc);
+ResultDocBuilder resultDocumentBuilder = new ResultDocBuilder();
+resultDocumentBuilder.setDocument(bytes);
+
+lumongoWorkPool.store(s);
+```
 
 
