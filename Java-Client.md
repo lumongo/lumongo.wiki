@@ -82,4 +82,32 @@ System.out.println(result.isUpdatedIndex());
 **Note that an update cannot change the number of segments, the unique id field, or the faceting setting. and that changing or adding analyzers for fields that are already indexed may require re-indexing for desired results**
 
 ## Index Config Details
+The individual settings on IndexConfig are explained below:
 
+```
+defaultSearchField - The field that is searched if no field is given to a lucene query
+defaultAnalyzer - The default analyzer for all fields not specificed by a field config
+fieldConfig -Overrides the default analyzer for a field
+segmentFlushInterval -Indexes or deletes to segment before a flush is forced (default 1600)
+segmentCommitInterval -Indexes or deletes to segment before a commit is forced (default 3200)
+idleTimeWithoutCommit -Time without indexing before commit is force in seconds (0 disables) (default 30)
+applyUncommitedDeletes - Apply all deletes before search (default true)
+blockCompression -Compresses indexing blocks stored to mongo (not recommended) (default false)
+requestFactor -Use in calculation of request size for a segment (default 2.0)
+minSegmentRequest -Added to the calculated request for a segment (default 2)
+segmentTolerance - Difference in scores between segments tolerated before requesting more results (default 0.05)
+```
+
+These analyzers are availabe:
+
+```
+KEYWORD - Field is searched as one token
+LC_KEYWORD - Field is searched as one token in lowercase (case insenstive, use for wildcard searches)
+WHITESPACE - Field is broken on spaces
+LC_WHITESPACE -Field is broken on spaces and lowercased (case insenstive, use for wildcard searches)
+STANDARD -Standard lucene analyzer (good for general full text)
+NUMERIC_INT -Use to store Integers (numeric field)
+NUMERIC_LONG - Use to store Longs (numeric field)
+NUMERIC_FLOAT - Use to store Floats (numeric field)
+NUMERIC_DOUBLE - Use to store Doubles (numeric field)
+```
