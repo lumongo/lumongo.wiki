@@ -43,3 +43,5 @@ d.copyToFSDirectory(new File("/tmp/fsdirectory"));
 
 d.close();
 ```
+#Similar Projects
+The storing of binary files indexes was influenced heavily by [lucene-on-cassandra](https://code.google.com/p/lucene-on-cassandra/).
