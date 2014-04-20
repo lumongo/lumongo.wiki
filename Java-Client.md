@@ -177,7 +177,7 @@ s.setResultDocument(resultDocumentBuilder);
 lumongoWorkPool.store(s);
 ```
 
-# Binary Document
+### Binary Document
 ```Java
 IndexedDocBuilder docBuilder = new IndexedDocBuilder();
 docBuilder.addField("title", "Another great and special book");
@@ -192,6 +192,81 @@ ResultDocBuilder resultDocumentBuilder = new ResultDocBuilder();
 resultDocumentBuilder.setDocument(bytes);
 
 lumongoWorkPool.store(s);
+```
+
+### Storing Associated Documents
+```Java
+String uniqueId = "myid123";
+String indexName = MY_INDEX_NAME;
+String filename = "myfile2";
+		
+AssociatedBuilder associatedBuilder = new AssociatedBuilder();
+associatedBuilder.setFilename(filename);
+associatedBuilder.setCompressed(false);
+associatedBuilder.setDocument("Some Text3");
+associatedBuilder.addMetaData("mydata", "myvalue2");
+associatedBuilder.addMetaData("sometypeinfo", "text file2");
+		
+//can be part of the same store request as the document
+Store s = new Store(uniqueId, indexName);
+
+//multiple associated documented can be added at once
+s.addAssociatedDocument(associatedBuilder);
+
+lumongoWorkPool.store(s);
+```
+
+### Storing Large Associated Documents (Streaming)
+```Java
+String uniqueId = "myid333";
+String filename = "myfilename";
+String indexName = "myIndexName";
+		
+StoreLargeAssociated storeLargeAssociated = new StoreLargeAssociated(uniqueId, indexName, filename, new File("/tmp/myFile"));
+		
+lumongoWorkPool.storeLargeAssociated(storeLargeAssociated);
+```
+
+### Fetching Documents
+
+Use the following code to fetch a Text/XML document:
+```Java
+FetchDocument fetchDocument1 = new FetchDocument("myid1111", "myIndexName");
+
+FetchResult fetchResult1 = lumongoWorkPool.fetch(fetchDocument1);
+
+if (fetchResult1.hasResultDocument()) {
+    String text = fetchResult1.getDocumentAsUtf8();
+    //If metadata is stored with the document
+    //Map<String, String> meta = fetchResult.getMeta();	
+}
+```
+
+Use the following code to fetch a Mongo/BSON document:
+```Java
+FetchDocument fetchDocument = new FetchDocument("myid2222", MY_INDEX_NAME);
+		
+FetchResult fetchResult = lumongoWorkPool.fetch(fetchDocument);
+
+if (fetchResult.hasResultDocument()) {
+    DBObject object = fetchResult.getDocumentAsBson();
+	
+    //If metadata is stored with the document
+    //Map<String, String> meta = fetchResult.getMeta();	
+}
+
+Use the following code to fetch a binary document:
+```Java
+FetchDocument fetchDocument = new FetchDocument("myid333");
+
+FetchResult fetchResult = lumongoWorkPool.fetch(fetchDocument);
+
+if (fetchResult.hasResultDocument()) {
+   byte[] bytes = fetchResult.getDocumentAsBytes();
+
+   //If metadata is stored with the document
+   //Map meta = fetchResult.getMeta();
+}
 ```
 
 
