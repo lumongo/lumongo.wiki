@@ -40,7 +40,7 @@ bash indexadmin.sh --command optimize --index myIndex
 ### Basic Search
 bash search.sh --index someIndex --query "title:water" --amount 10
 
-## Search without realtime (faster under load, but shows only changes since last commit)
+### Search without realtime (faster under load, but shows only changes since last commit)
 bash search.sh --index someIndex --query "title:water" --amount 10 --realTime false
 
 ## Fetch Document
