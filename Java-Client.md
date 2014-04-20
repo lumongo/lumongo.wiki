@@ -227,9 +227,9 @@ StoreLargeAssociated storeLargeAssociated = new StoreLargeAssociated(uniqueId, i
 lumongoWorkPool.storeLargeAssociated(storeLargeAssociated);
 ```
 
-### Fetching Documents
+## Fetching Documents
 
-Use the following code to fetch a document by id
+### Use the following code to fetch a document by id
 ```Java
 FetchDocument fetchDocument = new FetchDocument("myid1111", "myIndexName");
 
@@ -256,7 +256,7 @@ if (fetchResult.hasResultDocument()) {
 ```
 
 
-Fetch All Associated
+### Fetch All Associated
 ```Java
 
 FetchAllAssociated fetchAssociated = new FetchAllAssociated("myid123", "myIndexName");
@@ -269,7 +269,7 @@ for (AssociatedResult ad : fetchResult.getAssociatedDocuments()) {
 }
 ```
 
-Fetch Associated
+### Fetch Associated
 ```Java
 FetchAssociated fetchAssociated = new FetchAssociated("myid123", "myIndexName",  "myfile2");
 
@@ -282,9 +282,52 @@ if (fetchResult.getAssociatedDocumentCount() != 0) {
 }
 ```
 
-Fetch Large Associated (Streaming)
+### Fetch Large Associated (Streaming)
 ```Java
 FetchLargeAssociated fetchLargeAssociated = new FetchLargeAssociated("myid333", "myIndexName", "myfilename", new File("/tmp/myFetchedFile"));
 lumongoWorkPool.fetchLargeAssociated(fetchLargeAssociated);
 ```
 
+## Querying
+
+### Simple Query
+```Java
+int numberOfResults = 10;
+
+String normalLuceneQuery = "issn:1234-1234 AND title:special";
+Query query = new Query("myIndexName", normalLuceneQuery, numberOfResults);
+
+//optionally set realtime to false for better performance under high indexing load
+//this will prevent flushing segments become searching
+//query.setRealTime(false);
+
+QueryResult queryResult = lumongoWorkPool.query(query);
+
+long totalHits = queryResult.getTotalHits();
+
+System.out.println("Found <" + totalHits + "> hits");
+for (ScoredResult sr : queryResult.getResults()) {
+	System.out.println("Matching document <" + sr.getUniqueId() + "> with score <" + sr.getScore() + ">");
+}
+```
+
+### Search multiple indexes
+```Java
+int numberOfResults = 10;
+
+String normalLuceneQuery = "issn:4321-1234 AND title:java";
+Query query = new Query(Arrays.asList("myIndexName", "myIndexName2"), normalLuceneQuery, numberOfResults);
+
+//optionally set realtime to false for better performance under high indexing load
+//this will prevent flushing segments become searching
+//query.setRealTime(false);
+
+QueryResult queryResult = lumongoWorkPool.query(query);
+
+long totalHits = queryResult.getTotalHits();
+
+System.out.println("Found <" + totalHits + "> hits");
+for (ScoredResult sr : queryResult.getResults()) {
+	System.out.println("Matching document <" + sr.getUniqueId() + "> with score <" + sr.getScore() + ">");
+}
+```
