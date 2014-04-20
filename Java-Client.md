@@ -331,3 +331,47 @@ for (ScoredResult sr : queryResult.getResults()) {
 	System.out.println("Matching document <" + sr.getUniqueId() + "> with score <" + sr.getScore() + ">");
 }
 ```
+
+### Paging Query Results
+```Java
+Query query = new Query("myIndexName", "issn:1234-1234 AND title:special", 10);
+		
+QueryResult firstResult = lumongoWorkPool.query(query);
+		
+query.setLastResult(firstResult);
+		
+QueryResult secondResult = lumongoWorkPool.query(query);
+```
+
+### Sorting
+```Java
+Query query = new Query("myIndexName", "title:special", 10);
+query.addFieldSort("issn", Direction.ASCENDING); //Field must be KEYWORD, LC_KEYWORD, or NUMERIC
+QueryResult queryResult = lumongoWorkPool.query(query);
+```
+
+### Requesting Facets
+```Java
+// Can set number of documents to return to 0 unless you want the documents
+// at the same time
+
+Query query = new Query(Arrays.asList("myIndexName", "myIndexName2"), "title:special", 0);
+int maxFacets = 30;
+query.addCountRequest(maxFacets, "issn");
+
+QueryResult queryResult = lumongoWorkPool.query(query);
+for (FacetCount fc : queryResult.getFacetCounts("issn")) {
+	System.out.println("Facet <" + fc.getFacet() + "> with count <" + fc.getCount() + ">");
+}
+```
+
+### Drilling Down Facets
+```Java
+Query query = new Query("myIndexName", "title:special", 0);
+query.addDrillDown("issn", "1111-1111");
+QueryResult queryResult = lumongoWorkPool.query(query);
+for (FacetCount fc : queryResult.getFacetCounts("issn")) {
+   System.out.println("Facet <" + fc.getFacet() + "> with count <" + fc.getCount() + ">");
+}
+```
+
