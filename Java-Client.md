@@ -375,3 +375,32 @@ for (FacetCount fc : queryResult.getFacetCounts("issn")) {
 }
 ```
 
+## Deleting
+
+### Delete From Index
+```Java
+//Deletes the document from the index but not any associated documents
+DeleteFromIndex deleteFromIndex = new DeleteFromIndex("myid111", "myIndexName");
+lumongoWorkPool.delete(deleteFromIndex);
+```
+
+### Delete Completely
+```Java
+//Deletes the result document, the index documents and all associated documents associated with an id
+DeleteFull deleteFull = new DeleteFull("myid123", MY_INDEX_NAME);
+lumongoWorkPool.delete(deleteFull);
+```
+
+### Delete Single Associated
+```Java
+//Removes a single associated document with the unique id and filename given
+DeleteAssociated deleteAssociated = new DeleteAssociated("myid123", "myIndexName", "myfile2");
+lumongoWorkPool.delete(deleteAssociated);
+```
+
+### Delete All Associated
+```Java
+DeleteAllAssociated deleteAllAssociated = new DeleteAllAssociated("myid123", "myIndexName");
+lumongoWorkPool.delete(deleteAllAssociated);
+```
+
