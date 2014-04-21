@@ -404,3 +404,149 @@ DeleteAllAssociated deleteAllAssociated = new DeleteAllAssociated("myid123", "my
 lumongoWorkPool.delete(deleteAllAssociated);
 ```
 
+## Other Operations
+
+### Get Current Document Count for Index
+```Java
+GetNumberOfDocsResult result = lumongoWorkPool.getNumberOfDocs("myIndexName");
+System.out.println(result.getNumberOfDocs());
+```
+
+### Get Fields for Index
+```Java
+GetFieldsResult result = lumongoWorkPool.getFields(new GetFields("myIndexName"));
+System.out.println(result.getFieldNames());
+```
+
+#Get Terms for Field
+```Java
+GetTermsResult getTermsResult = lumongoWorkPool.getAllTerms(new GetAllTerms("myIndexName", "title"));
+for (Term term : getTermsResult.getTerms()) {
+   System.out.println(term.getValue() + ": " + term.getDocFreq());
+}
+```
+
+#Get Cluster Members
+```Java
+GetMembersResult getMembersResult = lumongoWorkPool.getMembers();
+for (LMMember member : getMembersResult.getMembers()) {
+    System.out.println(member);
+}
+```
+
+#Async API
+Every function has a corresponding async version
+```Java
+Query query = new Query(MY_INDEX_NAME, "issn:1234-1234 AND title:special", 10);
+
+ListenableFuture<QueryResult> resultFuture = lumongoWorkPool.queryAsync(query);
+
+Futures.addCallback(resultFuture, new FutureCallback<QueryResult>() {
+
+    @Override
+    public void onSuccess(QueryResult explosion) {
+	
+    }
+
+    @Override
+    public void onFailure(Throwable thrown) {
+	
+    }
+});
+```
+
+
+## Object Persistence / Mapping
+
+### Annotated Object Example
+```Java
+@Settings(
+    indexName = "wikipedia",
+    numberOfSegments = 16,
+    segmentFlushInterval = 1000,
+    segmentCommitInterval = 6000
+    )
+public class Article {
+
+    public Article() {
+
+    }
+
+    @UniqueId
+    private String id;
+
+    @Saved
+    @Indexed(LMAnalyzer.STANDARD)
+    private String title;
+
+    @Saved
+    @Indexed(LMAnalyzer.NUMERIC_INT)
+    private Integer namespace;
+
+    @DefaultSearch
+    @Saved(compressed = true)
+    @Indexed(LMAnalyzer.STANDARD)
+    private String text;
+
+    @Saved
+    @Indexed(LMAnalyzer.NUMERIC_LONG)
+    private Long revision;
+
+    @Saved
+    @Indexed(LMAnalyzer.NUMERIC_INT)
+    private Integer userId;
+
+    @Saved
+    @Indexed(LMAnalyzer.STANDARD)
+    private String user;
+
+    @Saved
+    @Indexed(LMAnalyzer.NUMERIC_LONG)
+    private Date revisionDate;
+
+    //Getters and Setters
+    //....
+}
+```
+
+### Creating Index for Annotated Class Example
+```Java
+Mapper<Article> mapper = new Mapper< Article >(Article.class);
+lumongoWorkPool.createOrUpdateIndex(mapper.createOrUpdateIndex());
+```
+
+### Storing an Object
+```Java
+Article article = new Article();
+...
+Store store = mapper.createStore(article);
+lumongoWorkPool.store(store);   
+```
+
+# Querying and Fetching
+```Java
+Query query = new Query("wikipedia", "title:a*", 10);
+QueryResult queryResult = lumongoWorkPool.query(query);
+
+BatchFetch batchFetch = new BatchFetch().addFetchDocumentsFromResults(queryResult);
+BatchFetchResult bfr = lumongoWorkPool.batchFetch(batchFetch);
+
+List<Article> articles = mapper.fromBatchFetchResult(bfr);
+```
+
+# Client Side Document Caching
+```Java
+int maxSize = 2000;
+DocumentCache documentCache = new DocumentCache(lumongoWorkPool, maxSize);
+
+Query query = new Query("wikipedia", "title:a*", 10);
+
+//each query result from the query has a timestamp
+QueryResult queryResult = lumongoWorkPool.query(query);
+
+//the cache compares the timestamp of the query result with the one in the cache
+BatchFetchResult batchFetchResult = documentCache.fetch(queryResult);
+
+List< Article > articles = mapper.fromBatchFetchResult(batchFetchResult);
+```
+
