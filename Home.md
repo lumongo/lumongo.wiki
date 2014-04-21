@@ -20,4 +20,5 @@ To learn more read
 * [[Overview|Overview]]
 * [[Cluster|Cluster]]
 * [[Command Line Tools|Command Line Tools]]
-* [[Distributed Directory|Distributed Directory]].
+* [[Distributed Directory|Distributed Directory]]
+* [[Java Client|Java Client]]
