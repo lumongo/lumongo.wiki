@@ -23,7 +23,7 @@ LumongoWorkPool lumongoWorkPool = new LumongoWorkPool(lumongoPoolConfig);
 ```Java
 lumongoWorkPool.updateMembers();
 ```
-## Creating an index
+## Creating an Index
 ```Java
 String defaultSearchField = "title";
 int numberOfSegments = 16;
@@ -43,7 +43,7 @@ The number of segments, unique id field, and faceting cannot be changed for the 
 
 **LuMongo supports indexes created from object annotations. For more info see section on Object Persistence.**
 
-## Updating an index
+## Updating an Index
 ```Java
 String defaultSearchField = "abstract";
 IndexConfig indexConfig = new IndexConfig(defaultSearchField);
@@ -59,7 +59,7 @@ lumongoWorkPool.updateIndex(updateIndex);
 
 **Changing or adding analyzers for fields that are already indexed may require re-indexing for desired results.**
 
-## Creating or Update an index
+## Creating or Update an Index
 ```Java
 String defaultSearchField = "abstract";
 int numberOfSegments = 16;
@@ -100,7 +100,7 @@ minSegmentRequest - Added to the calculated request for a segment (default 2)
 segmentTolerance - Difference in scores between segments tolerated before requesting full results (query request amount) from the segment (default 0.05)
 ```
 
-These analyzers are available:
+These Analyzers are Available
 
 ```
 KEYWORD - Field is searched as one token
@@ -114,7 +114,7 @@ NUMERIC_FLOAT - Use to store Floats (numeric field)
 NUMERIC_DOUBLE - Use to store Doubles (numeric field)
 ```
 
-## Delete index
+## Delete Index
 ```
 lumongoWorkPool.deleteIndex(indexName);
 ```
@@ -311,7 +311,7 @@ for (ScoredResult sr : queryResult.getResults()) {
 }
 ```
 
-### Search multiple indexes
+### Search Multiple Indexes
 ```Java
 int numberOfResults = 10;
 
@@ -435,7 +435,7 @@ for (LMMember member : getMembersResult.getMembers()) {
 ```
 
 #Async API
-Every function has a corresponding async version
+Every Function has a Corresponding Async Version
 ```Java
 Query query = new Query(MY_INDEX_NAME, "issn:1234-1234 AND title:special", 10);
 
