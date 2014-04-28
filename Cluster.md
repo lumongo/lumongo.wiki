@@ -2,7 +2,7 @@
 Before a LuMongo cluster can be setup, a working MongoDB setup is needed. MongoDB can be sharded and replicated as needed in your environment. For more information on MongoDB please refer to the [MongoDB documentation](http://docs.mongodb.org/manual/).  MongoDB 2.6 is recommended but MongoDB 2.4 is supported.
 
 # Download LuMongo cluster
-LuMongo cluster can be downloaded via the Direct Download link on the [Download page](http://lumongo.org/download.html).  After downloading extract the contents to a directory on each server that will make up the cluster.
+LuMongo cluster can be downloaded via the [Releases](https://github.com/lumongo/lumongo/releases) page.  After downloading, extract the contents into a directory, on each server that will make up the cluster.
 
 # Create a cluster
 LuMongo cluster information is stored in a MongoDB database. Each mongo database can contains information about a single LuMongo cluster. To create a cluster first edit mongo.properties	in the LuMongo directory on each cluster node. A sample mongo.properties file is shown below:
