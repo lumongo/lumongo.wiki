@@ -355,6 +355,16 @@ query.addFieldSort("issn", Direction.ASCENDING); //Field must be KEYWORD, LC_KEY
 QueryResult queryResult = lumongoWorkPool.query(query);
 ```
 
+### Filter Queries (fq) and Query Fields (qf)
+```Java
+Query query = new Query("myIndexName", "cancer cure", numberOfResults);
+query.addQueryField("abstract");
+query.addQueryField("title");
+query.addFilterQuery("title:special");
+query.addFilterQuery("issn:1234-1234");
+QueryResult queryResult = lumongoWorkPool.query(query);
+```
+
 ### Requesting Facets
 ```Java
 // Can set number of documents to return to 0 unless you want the documents
