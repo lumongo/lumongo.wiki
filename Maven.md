@@ -5,13 +5,13 @@ Maven
 <dependency>
 	<groupId>org.lumongo</groupId>
 	<artifactId>lumongo-client</artifactId>
-	<version>0.27</version>
+	<version>0.30</version>
 </dependency>
 ```
 
 Gradle
 ```
-'org.lumongo:lumongo-client:0.27'
+'org.lumongo:lumongo-client:0.30'
 ```
 
 ## LuMongo Storage (Lucene Storage in MongoDB)
