@@ -20,11 +20,11 @@ Maven
 <dependency>
 	<groupId>org.lumongo</groupId>
 	<artifactId>lumongo-storage</artifactId>
-	<version>0.27</version>
+	<version>0.30</version>
 </dependency>
 ```
 
 Gradle
 ```
-'org.lumongo:lumongo-storage:0.27'
+'org.lumongo:lumongo-storage:0.30'
 ```
