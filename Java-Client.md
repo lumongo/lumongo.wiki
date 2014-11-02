@@ -30,16 +30,14 @@ int numberOfSegments = 16;
 String uniqueIdField = "uid";
 
 IndexConfig indexConfig = new IndexConfig(defaultSearchField);
-indexConfig.setDefaultAnalyzer(LMAnalyzer.KEYWORD); //The default analyzer is used on any field that is not explicitly defined
-indexConfig.setFieldAnalyzer("title", LMAnalyzer.STANDARD);
-indexConfig.setFieldAnalyzer("issn", LMAnalyzer.LC_KEYWORD);
-indexConfig.setFieldAnalyzer("an", LMAnalyzer.NUMERIC_INT);
+indexConfig.addFieldConfig(FieldConfigBuilder.create("title").indexAs(LMAnalyzer.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("issn").indexAs(LMAnalyzer.LC_KEYWORD).facetAs(LMFacetType.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("an").indexAs(LMAnalyzer.NUMERIC_INT));
 
 CreateIndex createIndex = new CreateIndex("myIndexName", numberOfSegments, uniqueIdField, indexConfig);
-createIndex.setFaceted(true);
 lumongoWorkPool.createIndex(createIndex);
 ```
-The number of segments, unique id field, and faceting cannot be changed for the index once the index is created. Set number of segments to greater or equal to the maximum number of servers possible in the cluster.
+The number of segments and unique id field cannot be changed for the index once the index is created. Set number of segments to greater than or equal to the maximum number of servers possible in the cluster.  In the future changing the number of segments will be possible through a separate process.
 
 **LuMongo supports indexes created from object annotations. For more info see section on Object Persistence.**
 
@@ -47,11 +45,11 @@ The number of segments, unique id field, and faceting cannot be changed for the 
 ```Java
 String defaultSearchField = "abstract";
 IndexConfig indexConfig = new IndexConfig(defaultSearchField);
-indexConfig.setDefaultAnalyzer(LMAnalyzer.LC_KEYWORD);
-indexConfig.setFieldAnalyzer("title", LMAnalyzer.STANDARD);
-indexConfig.setFieldAnalyzer("issn", LMAnalyzer.LC_KEYWORD);
-indexConfig.setFieldAnalyzer("an", LMAnalyzer.NUMERIC_INT);
-indexConfig.setFieldAnalyzer("abstract", LMAnalyzer.STANDARD);
+
+indexConfig.addFieldConfig(FieldConfigBuilder.create("title").indexAs(LMAnalyzer.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("issn").indexAs(LMAnalyzer.LC_KEYWORD).facetAs(LMFacetType.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("an").indexAs(LMAnalyzer.NUMERIC_INT));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("abstract").indexAs(LMAnalyzer.STANDARD));
 
 UpdateIndex updateIndex = new UpdateIndex("myIndexName", indexConfig);
 lumongoWorkPool.updateIndex(updateIndex);
@@ -66,20 +64,19 @@ int numberOfSegments = 16;
 String uniqueIdField = "uid";
 
 IndexConfig indexConfig = new IndexConfig(defaultSearchField);
-indexConfig.setDefaultAnalyzer(LMAnalyzer.LC_KEYWORD);
-indexConfig.setFieldAnalyzer("title", LMAnalyzer.STANDARD);
-indexConfig.setFieldAnalyzer("issn", LMAnalyzer.LC_KEYWORD);
-indexConfig.setFieldAnalyzer("an", LMAnalyzer.NUMERIC_INT);
-indexConfig.setFieldAnalyzer("abstract", LMAnalyzer.STANDARD);
+
+indexConfig.addFieldConfig(FieldConfigBuilder.create("title").indexAs(LMAnalyzer.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("issn").indexAs(LMAnalyzer.LC_KEYWORD).facetAs(LMFacetType.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("an").indexAs(LMAnalyzer.NUMERIC_INT));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("abstract").indexAs(LMAnalyzer.STANDARD));
 
 CreateOrUpdateIndex createOrUpdateIndex = new CreateOrUpdateIndex(indexName, numberOfSegments, uniqueIdField, indexConfig);
-createOrUpdateIndex.setFaceted(true);
 CreateOrUpdateIndexResult result = lumongoWorkPool.createOrUpdateIndex(createOrUpdateIndex);
 System.out.println(result.isNewIndex());
 System.out.println(result.isUpdatedIndex());
 ```
 
-**Note that an update cannot change the number of segments, the unique id field, or the faceting setting. and that changing or adding analyzers for fields that are already indexed may require re-indexing for desired results**
+**Note that an update cannot change the number of segments or the unique id field. and that changing or adding analyzers for fields that are already indexed may require re-indexing for desired results**
 
 ## Index Config Details
 The individual settings on IndexConfig are explained below:
@@ -128,76 +125,27 @@ lumongoWorkPool.deleteIndex(indexName);
 
 **LuMongo supports indexing and storing from object annotations. For more info see section on Object Persistence.**
 
-### Text Document
-```Java
-IndexedDocBuilder docBuilder = new IndexedDocBuilder();
-docBuilder.addField("issn", "1234-1234");
-docBuilder.addField("title", "A really special title");
-docBuilder.addFacet("issn", "1234-1234");
-LMDoc indexedDoc = docBuilder.getIndexedDoc();
-
-String xml = "...";
-
-Store s = new Store("myDocumentId", "myTextIndex");
-s.setIndexedDocument(indexedDoc);
-
-ResultDocBuilder resultDocumentBuilder = new ResultDocBuilder();
-resultDocumentBuilder.setDocument(xml);
-
-//With compression false (default) the text is viewable from Mongo DB directly
-//resultDocumentBuilder.setCompressed(true); 
-
-//Optional metadata can be stored with any type of document
-//resultDocumentBuilder.addMetaData("test1", "val1");
-//resultDocumentBuilder.addMetaData("test2", "val2");
-
-s.setResultDocument(resultDocumentBuilder); 
-
-lumongoWorkPool.store(s);
-```
 
 ### MongoDB/BSON Document
 ```Java
-IndexedDocBuilder docBuilder = new IndexedDocBuilder();
-docBuilder.addField("title", "Magic Java Beans");
-docBuilder.addField("issn", "4321-4321");
-docBuilder.addFacet("issn", "4321-4321");
-LMDoc indexedDoc = docBuilder.getIndexedDoc();
-
 DBObject dbObject = new BasicDBObject();
-dbObject.put("someKey", "someValue");
-dbObject.put("other key", "other value");
+dbObject.put("title", "Magic Java Beans");
+dbObject.put("issn", "4321-4321");
 
-Store s = new Store("myId222", MY_INDEX_NAME);
-s.setIndexedDocument(indexedDoc);
-		
+Store s = new Store("myid222", "myIndexName");
+
 ResultDocBuilder resultDocumentBuilder = new ResultDocBuilder();
 resultDocumentBuilder.setDocument(dbObject);
-//With compression false the BSON is stored directly into Mongo and is useable
-//externally.  This could be useful for things like Map-Reduce and the Aggregation Framework or just
-//running queries
-//resultDocumentBuilder.setCompressed(true);
+
+//optional meta
+resultDocumentBuilder.addMetaData("test1", "val1");
+resultDocumentBuilder.addMetaData("test2", "val2");
+
 s.setResultDocument(resultDocumentBuilder);
-		
-lumongoWorkPool.store(s);
-```
-
-### Binary Document
-```Java
-IndexedDocBuilder docBuilder = new IndexedDocBuilder();
-docBuilder.addField("title", "Another great and special book");
-docBuilder.addField("issn", "1111-1111");
-docBuilder.addFacet("issn", "1111-1111");
-LMDoc indexedDoc = docBuilder.getIndexedDoc();
-
-byte[] bytes = ...;
-Store s = new Store("myid333", "myIndexName");
-s.setIndexedDocument(indexedDoc);
-ResultDocBuilder resultDocumentBuilder = new ResultDocBuilder();
-resultDocumentBuilder.setDocument(bytes);
 
 lumongoWorkPool.store(s);
 ```
+
 
 ### Storing Associated Documents
 ```Java
@@ -564,4 +512,3 @@ BatchFetchResult batchFetchResult = documentCache.fetch(queryResult);
 
 List< Article > articles = mapper.fromBatchFetchResult(batchFetchResult);
 ```
-
