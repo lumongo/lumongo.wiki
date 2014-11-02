@@ -434,11 +434,9 @@ public class Article {
     @UniqueId
     private String id;
 
-    @Saved
     @Indexed(analyzer = LMAnalyzer.STANDARD)
     private String title;
 
-    @Saved
     @Indexed(analyzer = LMAnalyzer.NUMERIC_INT)
     private Integer namespace;
 
@@ -446,19 +444,15 @@ public class Article {
     @Indexed(analyzer = LMAnalyzer.STANDARD)
     private String text;
 
-    @Saved
-    @Indexed(analyzer = LMAnalyzer.NUMERIC_LONG)
+    @NotSaved
     private Long revision;
 
-    @Saved
     @Indexed(analyzer = LMAnalyzer.NUMERIC_INT)
     private Integer userId;
 
-    @Saved
     @Indexed(analyzer = LMAnalyzer.STANDARD)
     private String user;
 
-    @Saved
     @Indexed(analyzer = LMAnalyzer.DATE)
     private Date revisionDate;
 
