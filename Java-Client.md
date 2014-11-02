@@ -114,6 +114,7 @@ NUMERIC_INT - Use to store Integers (numeric field)
 NUMERIC_LONG - Use to store Longs (numeric field)
 NUMERIC_FLOAT - Use to store Floats (numeric field)
 NUMERIC_DOUBLE - Use to store Doubles (numeric field)
+DATE - Use to store dates
 ```
 
 ## Delete Index
@@ -184,27 +185,15 @@ lumongoWorkPool.storeLargeAssociated(storeLargeAssociated);
 
 ### Fetch Document
 ```Java
-FetchDocument fetchDocument = new FetchDocument("myid1111", "myIndexName");
-
+FetchDocument fetchDocument = new FetchDocument("myid222", MY_INDEX_NAME);
+		
 FetchResult fetchResult = lumongoWorkPool.fetch(fetchDocument);
 
 if (fetchResult.hasResultDocument()) {
-
-    //can use these checks if document type is unknown
-    if (fetchResult.isDocumentText()) {
-        String text = fetchResult.getDocumentAsUtf8();
-    }
-    
-    if (fetchResult.isDocumentBson()) {
-         DBObject object = fetchResult.getDocumentAsBson();
-    }    
-   
-    if (fetchResult.isDocumentBinary()) {
-        byte[] bytes = fetchResult.getDocumentAsBytes();
-    }
-
-    //If metadata is stored with the document
-    //Map<String, String> meta = fetchResult.getMeta();	
+	DBObject object = fetchResult.getDocument();
+	
+	//Get optional Meta
+	Map<String, String> meta = fetchResult1.getMeta();
 }
 ```
 
@@ -215,6 +204,13 @@ if (fetchResult.hasResultDocument()) {
 FetchAllAssociated fetchAssociated = new FetchAllAssociated("myid123", "myIndexName");
 
 FetchResult fetchResult = lumongoWorkPool.fetch(fetchAssociated);
+
+if (fetchResult.hasResultDocument()) {
+	DBObject object = fetchResult.getDocument();
+	
+	//Get optional Meta
+	Map<String, String> meta = fetchResult1.getMeta();
+}
 
 for (AssociatedResult ad : fetchResult.getAssociatedDocuments()) {
     //use correct function for document type
@@ -439,32 +435,31 @@ public class Article {
     private String id;
 
     @Saved
-    @Indexed(LMAnalyzer.STANDARD)
+    @Indexed(analyzer = LMAnalyzer.STANDARD)
     private String title;
 
     @Saved
-    @Indexed(LMAnalyzer.NUMERIC_INT)
+    @Indexed(analyzer = LMAnalyzer.NUMERIC_INT)
     private Integer namespace;
 
     @DefaultSearch
-    @Saved(compressed = true)
-    @Indexed(LMAnalyzer.STANDARD)
+    @Indexed(analyzer = LMAnalyzer.STANDARD)
     private String text;
 
     @Saved
-    @Indexed(LMAnalyzer.NUMERIC_LONG)
+    @Indexed(analyzer = LMAnalyzer.NUMERIC_LONG)
     private Long revision;
 
     @Saved
-    @Indexed(LMAnalyzer.NUMERIC_INT)
+    @Indexed(analyzer = LMAnalyzer.NUMERIC_INT)
     private Integer userId;
 
     @Saved
-    @Indexed(LMAnalyzer.STANDARD)
+    @Indexed(analyzer = LMAnalyzer.STANDARD)
     private String user;
 
     @Saved
-    @Indexed(LMAnalyzer.NUMERIC_LONG)
+    @Indexed(analyzer = LMAnalyzer.DATE)
     private Date revisionDate;
 
     //Getters and Setters
