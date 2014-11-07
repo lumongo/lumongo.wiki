@@ -444,7 +444,6 @@ public class Article {
     @Indexed(analyzer = LMAnalyzer.STANDARD)
     private String text;
 
-    @NotSaved
     private Long revision;
 
     @Indexed(analyzer = LMAnalyzer.NUMERIC_INT)
