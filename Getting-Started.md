@@ -1,7 +1,7 @@
 1. Get LuMongo
  * Download from [Releases](https://github.com/lumongo/lumongo/releases) and extract
    * OR
- * Compile From Source
+ * [[Compile From Source]]
 2. [Setup MongoDB](http://docs.mongodb.org/manual/tutorial/)
 3. Create Cluster
   1. Edit mongo.properties and cluster.properties if needed
