@@ -32,7 +32,7 @@ IndexReader ir = DirectoryReader.open(w, applyDeletes);
 ```Java
 MongoDirectory.setMaxIndexBlocks(numberOfBlocks);
 ```
-The cache size in memory is approximately the block size (128k default) * the number of blocks
+The cache size in memory is approximately the block size (32k default) * the number of blocks
 
 #Convert to normal file system directory
 ```Java
