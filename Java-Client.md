@@ -316,7 +316,7 @@ QueryResult queryResult = lumongoWorkPool.query(query);
 
 Query query = new Query(Arrays.asList("myIndexName", "myIndexName2"), "title:special", 0);
 int maxFacets = 30;
-query.addCountRequest(maxFacets, "issn");
+query.addCountRequest("issn", maxFacets);
 
 QueryResult queryResult = lumongoWorkPool.query(query);
 for (FacetCount fc : queryResult.getFacetCounts("issn")) {
