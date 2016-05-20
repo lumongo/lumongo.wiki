@@ -1,77 +1,77 @@
 ## Query Rest
 
-Simple Query
+### Simple Query
 ```
 http://192.168.0.160:32192/query?&index=pubs&q=title:gene&rows=10&pretty=true
 ```
 
-Return Fields
+###  Return Fields
 ```
 http://192.168.0.160:32192/query?&index=pubs&q=title:gene&rows=10&fl=title&pretty=true
 ```
 
-Facet
+###  Facet
 ```
 http://192.168.0.160:32192/query?&index=pubs&facet=issn&pretty=true
 ```
 
-Facet More Results
+### Facet More Results
 ```
 http://192.168.0.160:32192/query?&index=pubs&facet=issn:100&pretty=true
 ```
 
-Query Fields
+### Query Fields
 ```
 http://localhost:32192/query?&index=pubs&q=cancer&qf=title&qf=abstract&rows=10&pretty=true
 ```
 
-Minimum should match
+###  Minimum should match
 ```
 http://localhost:32192/query?&index=pubs&q=gene biology genotype&qf=title&qf=abstract&mm=2&defaultOp=OR&rows=10&pretty=true
 ```
 
 
-## Fields
+###  Fields
 
 ```
 http://localhost:32192/fields?index=pubs&pretty=true
 ```
 
-## Indexes
+### Indexes
 
 ```
 http://localhost:32192/indexes?pretty=true
 ```
 
 
-## Members
+### Members
 
 ```
 http://localhost:32192/members?pretty=true
 ```
 
-## Fetch
+### Fetch
 
 ```
 http://localhost:32192/fetch?index=pubs&id=13442&pretty=true
 ```
 
-## All Terms for a field
+### All Terms for a field
 ```
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minDocFreq=1000
 ```
 
-## Terms With Minimum Term Frequency
+### Terms With Minimum Term Frequency
 ```
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minTermFreq=5000
 ```
 
-## Limit Terms
+### Limit Terms
 ```
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minDocFreq=1000&amount=20
 ```
 
-## Range of Terms
+### Range of Terms
 ```
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&startTerm=cancer&endTerm=cells
 ```
