@@ -120,6 +120,11 @@ KSTEMMED - K Stemmer
 LSH - Locality Sensitive Hash
 ```
 
+Custom Analyzer (Supported in java client from version 0.51)
+```java
+indexConfig.addAnalyzerSetting("myAnalyzer", Tokenizer.WHITESPACE, Arrays.asList(Filter.ASCII_FOLDING, Filter.LOWERCASE), Similarity.BM25, QueryHandling.NORMAL);
+indexConfig.addFieldConfig(FieldConfigBuilder.create("abstract", FieldType.STRING).indexAs("myAnalyzer"));
+```
 ## Delete Index
 ```
 lumongoWorkPool.deleteIndex(indexName);
