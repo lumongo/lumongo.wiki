@@ -27,14 +27,13 @@ lumongoWorkPool.updateMembers();
 ```Java
 String defaultSearchField = "title";
 int numberOfSegments = 16;
-String uniqueIdField = "uid";
 
 IndexConfig indexConfig = new IndexConfig(defaultSearchField);
-indexConfig.addFieldConfig(FieldConfigBuilder.create("title").indexAs(LMAnalyzer.STANDARD));
-indexConfig.addFieldConfig(FieldConfigBuilder.create("issn").indexAs(LMAnalyzer.LC_KEYWORD).facetAs(LMFacetType.STANDARD));
-indexConfig.addFieldConfig(FieldConfigBuilder.create("an").indexAs(LMAnalyzer.NUMERIC_INT));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("title", FieldType.STRING).indexAs(DefaultAnalyzers.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("issn", FieldType.STRING).indexAs(DefaultAnalyzers.LC_KEYWORD).facet());
+indexConfig.addFieldConfig(FieldConfigBuilder.create("an", FieldType.NUMERIC_INT).index());
 
-CreateIndex createIndex = new CreateIndex("myIndexName", numberOfSegments, uniqueIdField, indexConfig);
+CreateIndex createIndex = new CreateIndex("myIndexName", numberOfSegments, indexConfig);
 lumongoWorkPool.createIndex(createIndex);
 ```
 The number of segments and unique id field cannot be changed for the index once the index is created. Set number of segments to greater than or equal to the maximum number of servers possible in the cluster.  In the future changing the number of segments will be possible through a separate process.
@@ -46,10 +45,10 @@ The number of segments and unique id field cannot be changed for the index once 
 String defaultSearchField = "abstract";
 IndexConfig indexConfig = new IndexConfig(defaultSearchField);
 
-indexConfig.addFieldConfig(FieldConfigBuilder.create("title").indexAs(LMAnalyzer.STANDARD));
-indexConfig.addFieldConfig(FieldConfigBuilder.create("issn").indexAs(LMAnalyzer.LC_KEYWORD).facetAs(LMFacetType.STANDARD));
-indexConfig.addFieldConfig(FieldConfigBuilder.create("an").indexAs(LMAnalyzer.NUMERIC_INT));
-indexConfig.addFieldConfig(FieldConfigBuilder.create("abstract").indexAs(LMAnalyzer.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("title", FieldType.STRING).indexAs(DefaultAnalyzers.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("issn", FieldType.STRING).indexAs(DefaultAnalyzers.LC_KEYWORD).facet());
+indexConfig.addFieldConfig(FieldConfigBuilder.create("an", FieldType.NUMERIC_INT).index());
+indexConfig.addFieldConfig(FieldConfigBuilder.create("abstract", FieldType.STRING).indexAs(DefaultAnalyzers.STANDARD));
 
 UpdateIndex updateIndex = new UpdateIndex("myIndexName", indexConfig);
 lumongoWorkPool.updateIndex(updateIndex);
@@ -65,10 +64,10 @@ String uniqueIdField = "uid";
 
 IndexConfig indexConfig = new IndexConfig(defaultSearchField);
 
-indexConfig.addFieldConfig(FieldConfigBuilder.create("title").indexAs(LMAnalyzer.STANDARD));
-indexConfig.addFieldConfig(FieldConfigBuilder.create("issn").indexAs(LMAnalyzer.LC_KEYWORD).facetAs(LMFacetType.STANDARD));
-indexConfig.addFieldConfig(FieldConfigBuilder.create("an").indexAs(LMAnalyzer.NUMERIC_INT));
-indexConfig.addFieldConfig(FieldConfigBuilder.create("abstract").indexAs(LMAnalyzer.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("title", FieldType.STRING).indexAs(DefaultAnalyzers.STANDARD));
+indexConfig.addFieldConfig(FieldConfigBuilder.create("issn", FieldType.STRING).indexAs(DefaultAnalyzers.LC_KEYWORD).facet());
+indexConfig.addFieldConfig(FieldConfigBuilder.create("an", FieldType.NUMERIC_INT).index());
+indexConfig.addFieldConfig(FieldConfigBuilder.create("abstract", FieldType.STRING).indexAs(DefaultAnalyzers.STANDARD));
 
 CreateOrUpdateIndex createOrUpdateIndex = new CreateOrUpdateIndex(indexName, numberOfSegments, uniqueIdField, indexConfig);
 CreateOrUpdateIndexResult result = lumongoWorkPool.createOrUpdateIndex(createOrUpdateIndex);
@@ -85,36 +84,40 @@ The individual settings on IndexConfig are explained below:
 defaultSearchField - The field that is searched if no field is given to a lucene query
 defaultAnalyzer - The default analyzer for all fields not specified by a field config
 fieldConfig - Overrides the default analyzer for a field
-segmentFlushInterval - Indexes or deletes to segment before a flush is forced (default 1600)
 segmentCommitInterval - Indexes or deletes to segment before a commit is forced (default 3200)
-idleTimeWithoutCommit - Time without indexing before commit is        force in seconds (0 disables) (default 30)
+idleTimeWithoutCommit - Time without indexing before commit is force in seconds (0 disables) (default 30)
 applyUncommitedDeletes - Apply all deletes before search (default true)
-blockCompression - Compresses indexing blocks stored to mongo (not recommended) (default false)
 segmentQueryCacheSize - Number of queries cached at the segment level
 segmentQueryCacheMaxAmount - Queries with more this this amount of documents returned are not cached
+storeDocumentInIndex - Store mongo document in lucene index for fast fetching with queries (default true)
+storeDocumentInMongo - Store mongo document in mongodb to allow things like map reduce and aggregation of the document (currently has to be done directly against mongodb not through lumongo)
 
-//The following are used in optimizing federation of segments.  The amount requested from each segment on a //query is (((amountRequestedByQuery / numberOfSegments) + minSegmentRequest) * requestFactor).
+//The following are used in optimizing federation of segments when more than one segment is used.  The amount requested from each segment on a //query is (((amountRequestedByQuery / numberOfSegments) + minSegmentRequest) * requestFactor).
 requestFactor - Use in calculation of request size for a segment (default 2.0)
 minSegmentRequest - Added to the calculated request for a segment (default 2)
 segmentTolerance - Difference in scores between segments tolerated before requesting full results (query request amount) from the segment (default 0.05)
 ```
 
-These Analyzers are Available
+These Field Types are Available
+```
+STRING
+NUMERIC_INT
+NUMERIC_LONG
+NUMERIC_FLOAT
+NUMERIC_DOUBLE
+DATE
+BOOL
+```
+
+These Built In Analyzers are available (DefaultAnalyzers)
 
 ```
 KEYWORD - Field is searched as one token
 LC_KEYWORD - Field is searched as one token in lowercase (case insenstive, use for wildcard searches)
-WHITESPACE - Field is broken on spaces
-LC_WHITESPACE - Field is broken on spaces and lowercased (case insenstive, use for wildcard searches)
 STANDARD - Standard lucene analyzer (good for general full text)
-STANDARD_FOLDING - Standard analyzer with ascii folding
-STANDARD_NO_STOP - Standard lucene analyzer without english stop words
-STANDARD_FOLDING_NO_STOP - Standard analyzer with ascii folding and no english stop words
-NUMERIC_INT - Use to store Integers (numeric field)
-NUMERIC_LONG - Use to store Longs (numeric field)
-NUMERIC_FLOAT - Use to store Floats (numeric field)
-NUMERIC_DOUBLE - Use to store Doubles (numeric field)
-DATE - Use to store dates
+MIN_STEM - Minimal English Stemmer
+KSTEMMED - K Stemmer
+LSH - Locality Sensitive Hash
 ```
 
 ## Delete Index
