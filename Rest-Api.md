@@ -31,31 +31,37 @@ http://localhost:32192/query?&index=pubs&q=gene biology genotype&qf=title&qf=abs
 ```
 
 
-###  Fields
+##  Fields Rest
 
 ```
 http://localhost:32192/fields?index=pubs&pretty=true
 ```
 
-### Indexes
+### Indexes Rest
 
 ```
 http://localhost:32192/indexes?pretty=true
 ```
 
 
-### Members
+## Members Rest
 
 ```
 http://localhost:32192/members?pretty=true
 ```
 
-### Fetch
+## Stats Rest
+```
+http://localhost:32192/stats?pretty=true
+```
+
+## Fetch Rest
 
 ```
 http://localhost:32192/fetch?index=pubs&id=13442&pretty=true
 ```
 
+## Terms Rest
 ### All Terms for a field
 ```
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minDocFreq=1000
@@ -75,3 +81,13 @@ http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minDocFreq=1000&amo
 ```
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&startTerm=cancer&endTerm=cells
 ```
+
+
+## Associated Rest
+
+To Fetch
+```
+http://localhost:32192/associated?index=someIndex&id=123&fileName=readme.txt
+```
+
+Post to Same Url to Store
