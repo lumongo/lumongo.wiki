@@ -20,15 +20,29 @@ http://localhost:32192/query?&index=pubs&facet=issn&pretty=true
 http://localhost:32192/query?&index=pubs&facet=issn:100&pretty=true
 ```
 
+### Facet Drill Down
+```
+http://localhost:32192/query?&index=pubs&facet=issn:100&drillDown=issn:1234-1234&pretty=true
+```
+
+
 ### Query Fields
 ```
 http://localhost:32192/query?&index=pubs&q=cancer&qf=title&qf=abstract&rows=10&pretty=true
 ```
 
-###  Minimum should match
+###  Minimum should match / Default Query Operator Example
 ```
 http://localhost:32192/query?&index=pubs&q=gene biology genotype&qf=title&qf=abstract&mm=2&defaultOp=OR&rows=10&pretty=true
 ```
+
+
+### Sort
+Can use -1/DESC or 1/ASC and multiple sort parameters to sort on for example title and then date
+```
+http://localhost:32192/query?&index=pubs&sort=title:-1&rows=10&pretty=true
+```
+
 
 ### Filter Query
 ```
