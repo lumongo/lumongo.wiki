@@ -55,3 +55,23 @@ http://localhost:32192/members?pretty=true
 ```
 http://localhost:32192/fetch?index=pubs&id=13442&pretty=true
 ```
+
+## All Terms for a field
+```
+http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minDocFreq=1000
+```
+
+## Terms With Minimum Term Frequency
+```
+http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minTermFreq=5000
+```
+
+## Limit Terms
+```
+http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minDocFreq=1000&amount=20
+```
+
+## Range of Terms
+```
+http://localhost:32192/terms?index=pubs&fl=title&pretty=true&startTerm=cancer&endTerm=cells
+```
