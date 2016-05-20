@@ -37,7 +37,7 @@ http://localhost:32192/query?index=pubs&q=*:*&fq=title:cancer&rows=10&pretty=tru
 
 ### Advanced Filter Query
 ```
-http://localhost:32192/query?index=pubs&q=*:*&fqJson={q:"cancer diabetes genes",defaultOp:OR,mm=2,qf=["briefTitle","officialTitle"]}&rows=10&pretty=true
+http://localhost:32192/query?index=pubs&q=*:*&fqJson={q:"cancer diabetes genes",defaultOp:OR,mm=2,qf=["title","abstract"]}&rows=10&pretty=true
 ```
 
 
