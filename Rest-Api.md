@@ -85,9 +85,13 @@ http://localhost:32192/terms?index=pubs&fl=title&pretty=true&startTerm=cancer&en
 
 ## Associated Rest
 
-To Fetch
+### To Fetch
 ```
 http://localhost:32192/associated?index=someIndex&id=123&fileName=readme.txt
 ```
 
-Post to Same Url to Store
+### To Store
+Same url as POST instead of GET
+```
+http://localhost:32192/associated?index=someIndex&id=123&fileName=readme.txt
+```
