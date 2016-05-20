@@ -30,6 +30,16 @@ http://localhost:32192/query?&index=pubs&q=cancer&qf=title&qf=abstract&rows=10&p
 http://localhost:32192/query?&index=pubs&q=gene biology genotype&qf=title&qf=abstract&mm=2&defaultOp=OR&rows=10&pretty=true
 ```
 
+### Filter Query
+```
+http://localhost:32192/query?index=pubs&q=*:*&fq=title:cancer&rows=10&pretty=true
+```
+
+### Advanced Filter Query
+```
+http://localhost:32192/query?index=pubs&q=*:*&fqJson={q:"cancer diabetes genes",defaultOp:OR,mm=2,qf=["briefTitle","officialTitle"]}&rows=10&pretty=true
+```
+
 
 ##  Fields Rest
 
