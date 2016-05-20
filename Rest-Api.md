@@ -2,22 +2,22 @@
 
 ### Simple Query
 ```
-http://192.168.0.160:32192/query?&index=pubs&q=title:gene&rows=10&pretty=true
+http://localhost:32192/query?&index=pubs&q=title:gene&rows=10&pretty=true
 ```
 
 ###  Return Fields
 ```
-http://192.168.0.160:32192/query?&index=pubs&q=title:gene&rows=10&fl=title&pretty=true
+http://localhost:32192/query?&index=pubs&q=title:gene&rows=10&fl=title&pretty=true
 ```
 
 ###  Facet
 ```
-http://192.168.0.160:32192/query?&index=pubs&facet=issn&pretty=true
+http://localhost:32192/query?&index=pubs&facet=issn&pretty=true
 ```
 
-### Facet More Results
+### Facet (More Results)
 ```
-http://192.168.0.160:32192/query?&index=pubs&facet=issn:100&pretty=true
+http://localhost:32192/query?&index=pubs&facet=issn:100&pretty=true
 ```
 
 ### Query Fields
