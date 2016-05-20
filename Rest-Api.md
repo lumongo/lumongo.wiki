@@ -15,11 +15,6 @@ Facet
 http://192.168.0.160:32192/query?&index=pubs&facet=issn&pretty=true
 ```
 
-Facet
-```
-http://192.168.0.160:32192/query?&index=pubs&facet=issn&pretty=true
-```
-
 Facet More Results
 ```
 http://192.168.0.160:32192/query?&index=pubs&facet=issn:100&pretty=true
@@ -34,3 +29,18 @@ Minimum should match
 ```
 http://localhost:32192/query?&index=pubs&q=gene biology genotype&qf=title&qf=abstract&mm=2&defaultOp=OR&rows=10&pretty=true
 ```
+
+
+## Fields
+
+```
+http://192.168.0.160:32192/fields?index=pubs&pretty=true
+```
+
+## Indexes
+
+```
+http://192.168.0.160:32192/indexes?pretty=true
+```
+
+
