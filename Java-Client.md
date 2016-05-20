@@ -425,7 +425,6 @@ Futures.addCallback(resultFuture, new FutureCallback<QueryResult>() {
 @Settings(
     indexName = "wikipedia",
     numberOfSegments = 16,
-    segmentFlushInterval = 1000,
     segmentCommitInterval = 6000
     )
 public class Article {
@@ -437,25 +436,25 @@ public class Article {
     @UniqueId
     private String id;
 
-    @Indexed(analyzer = LMAnalyzer.STANDARD)
+    @Indexed(analyzerName = DefaultAnalyzers.STANDARD)
     private String title;
 
-    @Indexed(analyzer = LMAnalyzer.NUMERIC_INT)
+    @Indexed
     private Integer namespace;
 
     @DefaultSearch
-    @Indexed(analyzer = LMAnalyzer.STANDARD)
+    @Indexed(analyzerName = DefaultAnalyzers.STANDARD)
     private String text;
 
     private Long revision;
 
-    @Indexed(analyzer = LMAnalyzer.NUMERIC_INT)
+    @Indexed
     private Integer userId;
 
-    @Indexed(analyzer = LMAnalyzer.STANDARD)
+    @Indexed(analyzerName = DefaultAnalyzers.STANDARD)
     private String user;
 
-    @Indexed(analyzer = LMAnalyzer.DATE)
+    @Indexed
     private Date revisionDate;
 
     //Getters and Setters
