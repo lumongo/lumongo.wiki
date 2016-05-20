@@ -34,13 +34,24 @@ http://localhost:32192/query?&index=pubs&q=gene biology genotype&qf=title&qf=abs
 ## Fields
 
 ```
-http://192.168.0.160:32192/fields?index=pubs&pretty=true
+http://localhost:32192/fields?index=pubs&pretty=true
 ```
 
 ## Indexes
 
 ```
-http://192.168.0.160:32192/indexes?pretty=true
+http://localhost:32192/indexes?pretty=true
 ```
 
 
+## Members
+
+```
+http://localhost:32192/members?pretty=true
+```
+
+## Fetch
+
+```
+http://localhost:32192/fetch?index=pubs&id=13442&pretty=true
+```
