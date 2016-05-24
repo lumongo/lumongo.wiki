@@ -24,3 +24,4 @@ To learn more read
 * [[Distributed Directory|Distributed Directory]]
 * [[Java Client|Java Client]]
 * [[Maven/Gradle|Maven]]
+* [[Rest Api|Rest Api]]
