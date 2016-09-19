@@ -15,6 +15,11 @@ http://localhost:32192/query?&index=pubs&q=title:gene&rows=10&format=csv&fl=id&f
 http://localhost:32192/query?&index=pubs&q=title:gene&rows=10&fl=title&pretty=true
 ```
 
+###  Filter Fields Returned
+```
+http://localhost:32192/query?&q=title:gene&rows=10&&fl=-doi&fl=-abstract&pretty=true
+```
+
 ###  Facet
 ```
 http://localhost:32192/query?&index=pubs&facet=issn&pretty=true
