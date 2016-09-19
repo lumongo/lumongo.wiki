@@ -5,6 +5,11 @@
 http://localhost:32192/query?&index=pubs&q=title:gene&rows=10&pretty=true
 ```
 
+### Simple Query in csv
+```
+http://localhost:32192/query?&index=pubs&q=title:gene&rows=10&format=csv&fl=id&fl=title
+```
+
 ###  Return Fields
 ```
 http://localhost:32192/query?&index=pubs&q=title:gene&rows=10&fl=title&pretty=true
@@ -91,12 +96,17 @@ http://localhost:32192/fetch?index=pubs&id=13442&pretty=true
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true
 ```
 
+### Terms with CSV Format (Starting in 0.52)
+```
+http://localhost:32192/terms?index=pubs&fl=title&format=csv
+```
+
 ### Terms With Minimum Term Frequency
 ```
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minTermFreq=5000
 ```
 
-### Fuzzy Match of Terms
+### Fuzzy Match of Terms (Starting in 0.52)
 ```
 http://localhost:32192/terms?index=pubs&fl=abstract&fuzzyTermJson={term:"gene",editDistance:1,prefixLength=3}&pretty=true
 ```
@@ -111,6 +121,10 @@ http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minDocFreq=1000&amo
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&startTerm=cancer&endTerm=cells
 ```
 
+### Specific Terms
+```
+http://localhost:32192/terms?index=pubs&fl=abstract&includeTerm=cancer&includeTerm=gene&pretty=true
+```
 
 ## Associated Rest
 
