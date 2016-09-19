@@ -88,12 +88,17 @@ http://localhost:32192/fetch?index=pubs&id=13442&pretty=true
 ## Terms Rest
 ### All Terms for a field
 ```
-http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minDocFreq=1000
+http://localhost:32192/terms?index=pubs&fl=title&pretty=true
 ```
 
 ### Terms With Minimum Term Frequency
 ```
 http://localhost:32192/terms?index=pubs&fl=title&pretty=true&minTermFreq=5000
+```
+
+### Fuzzy Match of Terms
+```
+http://localhost:32192/terms?index=pubs&fl=abstract&fuzzyTermJson={term:"gene",editDistance:1,prefixLength=3}&pretty=true
 ```
 
 ### Limit Terms
