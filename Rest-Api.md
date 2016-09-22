@@ -17,7 +17,7 @@ http://localhost:32192/query?&index=pubs&q=title:gene&rows=10&fl=title&pretty=tr
 
 ###  Filter Fields Returned
 ```
-http://localhost:32192/query?&q=title:gene&rows=10&&fl=-doi&fl=-abstract&pretty=true
+http://localhost:32192/query?&q=title:gene&rows=10&fl=-doi&fl=-abstract&pretty=true
 ```
 
 ###  Facet
