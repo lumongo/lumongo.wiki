@@ -143,3 +143,8 @@ Same url as POST instead of GET
 ```
 http://localhost:32192/associatedDocs?index=someIndex&id=123&fileName=readme.txt
 ```
+
+### Show All
+```
+http://localhost:32192/associatedDocs/all?index=someIndex
+```
