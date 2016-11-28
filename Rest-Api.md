@@ -135,11 +135,11 @@ http://localhost:32192/terms?index=pubs&fl=abstract&includeTerm=cancer&includeTe
 
 ### To Fetch
 ```
-http://localhost:32192/associated?index=someIndex&id=123&filename=readme.txt
+http://localhost:32192/associatedDocs?index=someIndex&id=123&fileName=readme.txt
 ```
 
 ### To Store
 Same url as POST instead of GET
 ```
-http://localhost:32192/associated?index=someIndex&id=123&filename=readme.txt
+http://localhost:32192/associatedDocs?index=someIndex&id=123&fileName=readme.txt
 ```
